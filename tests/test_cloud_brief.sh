@@ -6,14 +6,34 @@
 # to its own bare origin, a project with a bare origin, a stub `gh` and a stub `claude` on PATH, a fixture
 # ledger and personal list — never the network, never the real ledger (T0).
 REAL_LEDGER="${HOME:-/nonexistent}/.keel/cloud/ledger.tsv"
-# Every repository this file writes to a ledger is `example/<name>` (dir #929; the T0 sweep at the end fails on any
-# other owner). Match on the repository only: a foreign writer may share our ticket and branch names.
+# The real ledger is shared and live, so T0 cannot compare it whole (dir #929). It checks two things instead: no row of
+# ours came or changed, and no row that was there is gone. Every repository this file writes to a ledger is
+# `example/<name>`; the T0 sweep at the end fails on any other owner in a sandbox ledger. Match on the repository only:
+# a foreign writer may share our ticket and branch names.
 fixture_ledger_rows() {
   if [ -f "$1" ]; then
     LC_ALL=C awk -F'\t' '$2 ~ /^example\//' "$1"
   fi
 }
+# Each row's repository and ticket: a parallel session appends rows and edits their status, but never removes one.
+ledger_keys() {
+  if [ -f "$1" ]; then
+    LC_ALL=C awk -F'\t' 'NF >= 3 { print $2 "\t" $3 }' "$1"
+  fi
+}
+# $1 = keys before, $2 = keys after → the keys that are gone.
+lost_ledger_keys() {
+  local key
+  while IFS= read -r key; do
+    case $'\n'"$2"$'\n' in
+      *$'\n'"$key"$'\n'*) ;;
+      *) printf '%s\n' "$key" ;;
+    esac
+  done <<< "$1"
+  return 0
+}
 real_ledger_before="$(fixture_ledger_rows "$REAL_LEDGER")"
+real_keys_before="$(ledger_keys "$REAL_LEDGER")"
 # shellcheck source=tests/lib.sh
 . "$(dirname "$0")/lib.sh" || { echo "lib.sh missing — refusing to run outside the sandbox" >&2; exit 1; }
 
@@ -1753,8 +1773,15 @@ check_eq "T0 leaked rows of any fixture repository are seen" \
   "$(t0_row example/proj built; t0_row example/other built)" "$t0_leaked"
 t0_row foreign/project landed >> "$T0_LEDGER"
 check_eq "T0 a foreign row beside leaked ones is ignored" "$t0_leaked" "$(fixture_ledger_rows "$T0_LEDGER")"
+t0_keys="$(ledger_keys "$T0_LEDGER")"
 CLOUD_LEDGER="$T0_LEDGER" set_cell example/proj "dir #801" 8 landed
 check_ne "T0 an edit to a fixture row is seen" "$t0_leaked" "$(fixture_ledger_rows "$T0_LEDGER")"
+t0_row foreign/new dispatched >> "$T0_LEDGER"
+check_eq "T0 an append and a status edit lose no row" "" "$(lost_ledger_keys "$t0_keys" "$(ledger_keys "$T0_LEDGER")")"
+t0_row example/proj landed > "$T0_LEDGER"
+check_eq "T0 every row that is gone is named" "$(printf 'foreign/project\tdir #801\nexample/other\tdir #801\nforeign/project\tdir #801')" \
+  "$(lost_ledger_keys "$t0_keys" "$(ledger_keys "$T0_LEDGER")")"
+check_eq "T0 an absent ledger had no rows to lose" "" "$(lost_ledger_keys "" "")"
 
 # T0 sees only `example/` rows, so read back every slug the cases above left in a sandbox ledger.
 t0_seen="$(find "$SANDBOX" -name '*.git' -prune -o -type f -name '*.tsv' \
@@ -1765,5 +1792,6 @@ check_eq "T0 every fixture repository is under example/" "" \
 
 real_ledger_after="$(fixture_ledger_rows "$REAL_LEDGER")"
 check_eq "T0 the real ledger's fixture rows untouched" "$real_ledger_before" "$real_ledger_after"
+check_eq "T0 no row is gone from the real ledger" "" "$(lost_ledger_keys "$real_keys_before" "$(ledger_keys "$REAL_LEDGER")")"
 
 summary
