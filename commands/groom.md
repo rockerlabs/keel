@@ -14,7 +14,8 @@ Read [`docs/grooming.md`](../docs/grooming.md) WHOLE before anything else — th
 rule [`commands/manage-release.md`](manage-release.md) and [`commands/delta-audit.md`](delta-audit.md)
 apply to their own docs. Resolve the backlog source the way [`commands/go.md`](go.md) resolves it.
 `$ARGUMENTS`, where given, names the version the produced plan targets next; where omitted, groom
-whatever the backlog's open, undecided slate needs next.
+whatever the backlog's open, undecided slate needs next. Then, before G0 opens any record, read the
+limit gauge and the plan tier ([grooming.md](../docs/grooming.md) G8).
 
 **G0 — retro first.**
 Read the previous cycle's records before touching the plan: the releases cross-run record, the audits'
@@ -94,7 +95,7 @@ sessions, cost line, findings filed, and on an infrastructure project the meta-s
 zero).
 
 **G8 — cadence-bound, never a daemon.**
-One groom before each release, plus on demand. Read the limit gauge and the plan tier before G0. Numeric bounds and a budget precondition on any heavy
+One groom before each release, plus on demand. Numeric bounds and a budget precondition on any heavy
 sweep; hitting a bound stops and escalates in one line, never a silent retry.
 
 **Portability (G9).** Backlog resolved the `/go` way; the slate and pool are the `→ <version>`/`→ pool`
