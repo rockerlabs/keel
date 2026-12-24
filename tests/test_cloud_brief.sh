@@ -6,13 +6,11 @@
 # to its own bare origin, a project with a bare origin, a stub `gh` and a stub `claude` on PATH, a fixture
 # ledger and personal list — never the network, never the real ledger (T0).
 REAL_LEDGER="${HOME:-/nonexistent}/.keel/cloud/ledger.tsv"
-# Option (b), dir #929: these are ALL repository slugs written by this file's cloud tools and direct
-# cloud_ledger_put cases. Compare their complete rows, not shared ticket/branch names: a legitimate writer
-# for another repository may use those same names. An absent ledger and one with only foreign rows are equal.
-# Keep this list in sync with fx() and the direct library cases below; never pass REAL_LEDGER to a tool.
+# Every repository this file writes to a ledger is `example/<name>` (dir #929; the T0 sweep at the end fails on any
+# other owner). Match on the repository only: a foreign writer may share our ticket and branch names.
 fixture_ledger_rows() {
   if [ -f "$1" ]; then
-    LC_ALL=C awk -F'\t' '$2 == "example/proj" || $2 == "o/r" || $2 == "o/s"' "$1"
+    LC_ALL=C awk -F'\t' '$2 ~ /^example\//' "$1"
   fi
 }
 real_ledger_before="$(fixture_ledger_rows "$REAL_LEDGER")"
@@ -1685,15 +1683,15 @@ done
 L="$SANDBOX/lib-ledger/ledger.tsv"
 cloud_ledger_init "$L"
 check_eq "lib cloud_ledger_init writes the header" "$CLOUD_LEDGER_HEADER" "$(cat "$L")"
-cloud_ledger_put "$L" o/r "dir #1" "$(printf 'd\to/r\tdir #1\tb\tm\t1\t?\tbuilt\t\t\t\t\t\t')"
-cloud_ledger_put "$L" o/s "dir #1" "$(printf 'd\to/s\tdir #1\tb\tm\t1\t?\tbuilt\t\t\t\t\t\t')"
-cloud_ledger_set "$L" o/r "dir #1" 8=landed 13=abc
+cloud_ledger_put "$L" example/r "dir #1" "$(printf 'd\texample/r\tdir #1\tb\tm\t1\t?\tbuilt\t\t\t\t\t\t')"
+cloud_ledger_put "$L" example/s "dir #1" "$(printf 'd\texample/s\tdir #1\tb\tm\t1\t?\tbuilt\t\t\t\t\t\t')"
+cloud_ledger_set "$L" example/r "dir #1" 8=landed 13=abc
 check_eq "lib cloud_ledger_set changes only the keyed row" "landed abc|built " \
   "$(awk -F'\t' 'NR > 1 { printf "%s %s|", $8, $13 }' "$L" | sed 's/|$//')"
-check_eq "lib … keeps an older 14-cell row at 14 cells" "14" "$(cloud_ledger_row "$L" o/r "dir #1" | awk -F'\t' '{print NF}')"
-cloud_ledger_set "$L" o/r "dir #1" 15=session_01X
+check_eq "lib … keeps an older 14-cell row at 14 cells" "14" "$(cloud_ledger_row "$L" example/r "dir #1" | awk -F'\t' '{print NF}')"
+cloud_ledger_set "$L" example/r "dir #1" 15=session_01X
 check_eq "lib cloud_ledger_set can set the 15th (session) cell of an older 14-cell row" "session_01X" \
-  "$(cloud_ledger_cell "$(cloud_ledger_row "$L" o/r "dir #1")" 15)"
+  "$(cloud_ledger_cell "$(cloud_ledger_row "$L" example/r "dir #1")" 15)"
 # cloud_gh_api (dir #913): rc 4 for a 404 or a 403 that is no rate limit, rc 2 for a rate limit (transient) or anything else.
 fx
 rl repos_example_proj "Forbidden" "X-RateLimit-Remaining: 4999"
@@ -1714,11 +1712,11 @@ check_status "lib cloud_personal_file refuses a missing list" 1 "$?"
 L2="$SANDBOX/lib-ledger2/ledger.tsv"
 cloud_ledger_init "$L2"
 for t in 2.1 2.10 34 34.; do
-  cloud_ledger_put "$L2" o/r "$t" "$(printf 'd\to/r\t%s\tb\tm\t1\t?\tbuilt-%s\t\t\t\t\t\t' "$t" "$t")"
+  cloud_ledger_put "$L2" example/r "$t" "$(printf 'd\texample/r\t%s\tb\tm\t1\t?\tbuilt-%s\t\t\t\t\t\t' "$t" "$t")"
 done
 check_eq "lib cloud_ledger_put keeps numerically-equal keys apart" "4" "$(tail -n +2 "$L2" | grep -c '')"
 for t in 2.1 2.10 34 34.; do
-  check_eq "lib cloud_ledger_row finds $t, not its numeric twin" "built-$t" "$(cloud_ledger_cell "$(cloud_ledger_row "$L2" o/r "$t")" 8)"
+  check_eq "lib cloud_ledger_row finds $t, not its numeric twin" "built-$t" "$(cloud_ledger_cell "$(cloud_ledger_row "$L2" example/r "$t")" 8)"
 done
 # A Latin-1 byte under a UTF-8 locale scans clean; a source that cannot be read is rc 2.
 mkdir -p "$SANDBOX/scan" && printf 'caf\351\n' > "$SANDBOX/scan/latin1.txt"
@@ -1742,43 +1740,28 @@ mkdir -p "$SANDBOX/bwt/sub"
 check_eq "lib cloud_resolve_main on a bare repo's worktree subdir → the worktree's top" \
   "$(cd "$SANDBOX/bwt" && pwd -P)" "$(cloud_resolve_main "$SANDBOX/bwt/sub" && printf '%s' "$MAIN")"
 
-# --- T0: regression cases use only a sandboxed stand-in for the real ledger ---------------------------------------
+# --- T0: the guard's own cases, on a sandboxed stand-in for the real ledger ----------------------------------------
 T0_LEDGER="$SANDBOX/t0-real-home/.keel/cloud/ledger.tsv"
 mkdir -p "$(dirname "$T0_LEDGER")"
-t0_before="$(fixture_ledger_rows "$T0_LEDGER")"
-# A separate writer creates the previously absent ledger during this file's run. Sharing a ticket/branch with
-# our fixtures does not make a foreign repository's row ours. Wait explicitly so this cannot pass by racing it.
-printf 'd\tforeign/project\tdir #801\tclaude/cloud-dir-801\tm\t1\t?\tdispatched\n' >> "$T0_LEDGER" &
-t0_writer=$!
-wait "$t0_writer"
-check_status "T0 the sandboxed foreign writer completed" 0 "$?"
-check_eq "T0 a foreign append creating the ledger is ignored" "$t0_before" "$(fixture_ledger_rows "$T0_LEDGER")"
+t0_row() { printf 'd\t%s\tdir #801\tclaude/cloud-dir-801\tm\t1\t?\t%s\n' "$1" "$2"; }
+check_eq "T0 an absent ledger has no fixture rows" "" "$(fixture_ledger_rows "$T0_LEDGER")"
+t0_row foreign/project dispatched >> "$T0_LEDGER"
+check_eq "T0 a foreign row that creates the ledger is ignored" "" "$(fixture_ledger_rows "$T0_LEDGER")"
+{ t0_row example/proj built; t0_row example/other built; } >> "$T0_LEDGER"
+t0_leaked="$(fixture_ledger_rows "$T0_LEDGER")"
+check_eq "T0 leaked rows of any fixture repository are seen" \
+  "$(t0_row example/proj built; t0_row example/other built)" "$t0_leaked"
+t0_row foreign/project landed >> "$T0_LEDGER"
+check_eq "T0 a foreign row beside leaked ones is ignored" "$t0_leaked" "$(fixture_ledger_rows "$T0_LEDGER")"
+CLOUD_LEDGER="$T0_LEDGER" set_cell example/proj "dir #801" 8 landed
+check_ne "T0 an edit to a fixture row is seen" "$t0_leaked" "$(fixture_ledger_rows "$T0_LEDGER")"
 
-# Simulate a misdirected test write for every repository whose rows this file writes. The same snapshot
-# comparison as the live T0 must change on an append, an edit, or a removal, even alongside foreign traffic.
-for t0_repo in example/proj o/r o/s; do
-  t0_before="$(fixture_ledger_rows "$T0_LEDGER")"
-  printf 'd\t%s\tdir #801\tclaude/cloud-dir-801\tm\t1\t?\tbuilt\n' "$t0_repo" >> "$T0_LEDGER"
-  t0_leaked="$(fixture_ledger_rows "$T0_LEDGER")"
-  check_ne "T0 a leaked $t0_repo fixture row is detected" "$t0_before" "$t0_leaked"
-  printf 'd\tforeign/project\tdir #802\tclaude/cloud-dir-802\tm\t1\t?\tlanded\n' >> "$T0_LEDGER" &
-  t0_writer=$!
-  wait "$t0_writer"
-  check_status "T0 the second sandboxed foreign writer completed ($t0_repo)" 0 "$?"
-  check_eq "T0 foreign traffic beside a $t0_repo fixture row is ignored" "$t0_leaked" "$(fixture_ledger_rows "$T0_LEDGER")"
-  CLOUD_LEDGER="$T0_LEDGER" set_cell "$t0_repo" "dir #801" 8 landed
-  check_ne "T0 an edit to a leaked $t0_repo fixture row is detected" "$t0_leaked" "$(fixture_ledger_rows "$T0_LEDGER")"
-  # Overwrite only this known sandbox stand-in, leaving a foreign row but removing the fixture row.
-  printf 'd\tforeign/project\tdir #801\tclaude/cloud-dir-801\tm\t1\t?\tdispatched\n' > "$T0_LEDGER"
-  check_eq "T0 removal of the $t0_repo fixture row restores the baseline" "$t0_before" "$(fixture_ledger_rows "$T0_LEDGER")"
-done
-
-# The slug list in fixture_ledger_rows must hold every repository this file writes, or T0 goes blind to its leak: read
-# the slugs back from the sandbox ledgers the cases above left behind.
-t0_seen="$(find "$SANDBOX" -type f -name '*.tsv' -exec awk -F'\t' 'NF >= 8 && $2 ~ /^[^ ]+\/[^ ]+$/ { print $2 }' {} + | LC_ALL=C sort -u)"
+# T0 sees only `example/` rows, so read back every slug the cases above left in a sandbox ledger.
+t0_seen="$(find "$SANDBOX" -name '*.git' -prune -o -type f -name '*.tsv' \
+  -exec awk -F'\t' 'NF >= 8 && $2 ~ /^[^ ]+\/[^ ]+$/ { print $2 }' {} + | LC_ALL=C sort -u)"
 check_contains "T0 the slug sweep reads the sandbox ledgers" "$t0_seen" "example/proj"
-check_eq "T0 every fixture repository is in fixture_ledger_rows' list" "" \
-  "$(printf '%s\n' "$t0_seen" | grep -vxE 'example/proj|o/r|o/s|foreign/project')"
+check_eq "T0 every fixture repository is under example/" "" \
+  "$(printf '%s\n' "$t0_seen" | grep -vE '^(example/|foreign/project$)')"
 
 real_ledger_after="$(fixture_ledger_rows "$REAL_LEDGER")"
 check_eq "T0 the real ledger's fixture rows untouched" "$real_ledger_before" "$real_ledger_after"
