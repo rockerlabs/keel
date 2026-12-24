@@ -496,7 +496,7 @@ check such a heading by hand.
 **List the live sessions before the first census (an adopter's grooms of 2026-11-19 and 2026-12-05; keel's 0.19.0
 groom).** On each, another session wrote tickets or drafts while the groom was reading. A merged-PR check cannot see a
 session that has no PR yet. So the groom first lists the sessions working on this project, leaves a working session's
-ticket alone, and re-reads an entry right before it edits it. A compensation; its remover is the parked `dir #193`.
+ticket alone, and re-reads an entry right before it edits it. A rule of the procedure, not a compensation.
 
 **A fourth extraction rule has TWO parts, and the tool ships only one of them.** Matching the closure
 marker at a fixed position (the heading's own tag, not any `✅`/`❌` absorbed from body text) is
@@ -1007,8 +1007,9 @@ a hit-the-bound outcome that stops and escalates in one line rather than retryin
 **Read the budget first: the limit gauge and the plan tier, before the records and the backlog (keel's fifteenth groom,
 2026-12-25).** That groom read the gauge only after the procedure and the records, and found the weekly window at 99%.
 The tier had changed too, so the previous plan's window points, priced on a larger plan, no longer meant anything. A
-tier change since a plan was priced voids its points: price it again before offering it. Where the harness shows no
-gauge, ask the operator. A rule of the procedure, not a compensation.
+tier change since a plan was priced voids its points: price it again before offering it. Take the
+tier from the operator or their recorded facts, not from the gauge's plan label, which has been wrong; where the harness
+shows no gauge, ask the operator. A rule of the procedure, not a compensation.
 
 ## G9 — portability
 
