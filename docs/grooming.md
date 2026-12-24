@@ -208,6 +208,13 @@ nothing; and G1's pains are re-verified live at every groom rather than carried,
 days old is still a pain only if the check that felt it still fails (that run re-ran the doctor and
 the blockers' tags before ranking anything).
 
+**A cut that never started is offered smaller, and a launcher that waits for a date names who offers it again (an
+adopter's twenty-eighth groom, 2026-12-22; keel's fifteenth, 2026-12-25).** Both plans said "after the weekly reset",
+and neither started: no commit in a month on the adopter, no audit leg in 45 days on keel's 0.19.0. Nobody is present
+when such a condition comes true. So the groom offers an unstarted cut at a smaller size, beside "as cut" and "leave
+it", instead of listing it again; and a launcher (G5) whose condition lies in the future names the date and who offers
+it again. A rule of the procedure, not a compensation.
+
 **The third flavour — applies only when the previous cycle's delivery was a SPEC, not a release; a
 groom after a shipped release skips this paragraph (adopter run 3, 2026-09-19; dir #560, applied
 2026-09-20).** A design session that closes the slate's one
@@ -485,6 +492,11 @@ as a `## Pool` section rather than a `→ pool` tag is still not read; derive it
 foreign-citation strip also still knows only `dir #N` citations, so a heading that cites a sibling in the
 adopter's own form after its own arrow (`→ pool, supersedes B.3 → 0.9.0`) is counted under the cited arrow —
 check such a heading by hand.
+
+**List the live sessions before the first census (an adopter's grooms of 2026-11-19 and 2026-12-05; keel's 0.19.0
+groom).** On each, another session wrote tickets or drafts while the groom was reading. A merged-PR check cannot see a
+session that has no PR yet. So the groom first lists the sessions working on this project, leaves a working session's
+ticket alone, and re-reads an entry right before it edits it. A compensation; its remover is the parked `dir #193`.
 
 **A fourth extraction rule has TWO parts, and the tool ships only one of them.** Matching the closure
 marker at a fixed position (the heading's own tag, not any `✅`/`❌` absorbed from body text) is
@@ -991,6 +1003,12 @@ One groom before each release, plus on demand — never a background loop, never
 without a session behind it. Every bounded-loop rule the release manager states for itself applies
 here unchanged: a numeric bound on any repeated step, a budget precondition before any heavy sweep, and
 a hit-the-bound outcome that stops and escalates in one line rather than retrying silently.
+
+**Read the budget first: the limit gauge and the plan tier, before the records and the backlog (keel's fifteenth groom,
+2026-12-25).** That groom read the gauge only after the procedure and the records, and found the weekly window at 99%.
+The tier had changed too, so the previous plan's window points, priced on a larger plan, no longer meant anything. A
+tier change since a plan was priced voids its points: price it again before offering it. Where the harness shows no
+gauge, ask the operator. A rule of the procedure, not a compensation.
 
 ## G9 — portability
 

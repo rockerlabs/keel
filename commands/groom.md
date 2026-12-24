@@ -94,7 +94,7 @@ sessions, cost line, findings filed, and on an infrastructure project the meta-s
 zero).
 
 **G8 — cadence-bound, never a daemon.**
-One groom before each release, plus on demand. Numeric bounds and a budget precondition on any heavy
+One groom before each release, plus on demand. Read the limit gauge and the plan tier before G0. Numeric bounds and a budget precondition on any heavy
 sweep; hitting a bound stops and escalates in one line, never a silent retry.
 
 **Portability (G9).** Backlog resolved the `/go` way; the slate and pool are the `→ <version>`/`→ pool`
