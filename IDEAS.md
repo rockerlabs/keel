@@ -248,3 +248,15 @@ and that's fine.)
   or symlink (live, but concurrent sessions collide). TO VERIFY first: whether Claude Code already
   honors `.worktreeinclude` for the worktrees it creates — if it does, this is one paragraph in
   `docs/parallel-sessions.md` pointing at it, not a tool.
+- [2026-12-24] **Memory notes that carry their own check command** — from evaluating omega
+  (github.com/future-agi/omega), an agent runtime whose memory trusts a claim only while a command
+  verifies it. The idea: an optional check line in a memory note, and an opt-in `doctor` flag that runs
+  the checks and lists the facts that no longer hold, next to the date-based `H-MEMORY-STALE`.
+  **Dropped 2026-12-24, on a measurement.** Over keel's own 97 notes, sorted by hand (mostly from each
+  note's opening): 21 have a main fact a short command can check. Of those, 18 held, one had a changed
+  number with its advice intact, and 2 were stale. The date check flags 39 of the 97; among the 21 it
+  flags 10, two of the three that had moved and eight that had not. So a check command is the sharper
+  signal, but two finds do not pay for writing and maintaining a command per note, or for letting
+  `doctor` execute commands stored in memory files. The commands were also written with the current
+  state already known, which flatters the result. All three notes were corrected by hand. Reopen
+  trigger: a stale note that causes a real mistake.

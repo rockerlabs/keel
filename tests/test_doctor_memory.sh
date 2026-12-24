@@ -105,8 +105,8 @@ check_absent "an absent KEEL_MEMORY_DIR is a silent skip" "$OUT" "MEMORY"
 check_absent "...with no info line" "$OUT" "memory dir:"
 check_contains "...and the audit still completes" "$OUT" "baseline OK"
 
-# ---- default resolution: <KEEL_HOME>/projects/<path with / and . → ->/memory ----
-d="$(cleanproj)"; kh="$SANDBOX/kh.$$"; enc="$(printf '%s' "$d" | sed "s#[/.]#-#g")"
+# ---- default resolution: <KEEL_HOME>/projects/<path, every non-alphanumeric byte → ->/memory ----
+d="$(cleanproj)"; kh="$SANDBOX/kh.$$"; enc="$(printf '%s' "$d" | LC_ALL=C tr -c 'A-Za-z0-9' '-')"
 case "$enc" in -*) pass "the encoded name keeps the leading dash (the leading / maps too)" ;; *) fail "encoding" "no leading dash: $enc" ;; esac
 mkdir -p "$kh/projects/$enc/memory"; printf '# z\n' > "$kh/projects/$enc/memory/stray.md"
 run env -u KEEL_MEMORY_DIR "KEEL_HOME=$kh" "$doctor" "$d"

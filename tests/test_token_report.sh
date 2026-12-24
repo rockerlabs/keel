@@ -78,7 +78,7 @@ repo="$(new_repo)"
 # path the tool will actually resolve to.
 repo_physical="$(cd "$repo" && pwd -P)"
 root="$SANDBOX/transcripts"
-slug="$(printf '%s' "$repo_physical" | tr '/.' '--')"
+slug="$(printf '%s' "$repo_physical" | LC_ALL=C tr -c 'A-Za-z0-9' '-')"
 sessdir="$root/$slug"
 mkdir -p "$sessdir"
 
@@ -171,7 +171,7 @@ check_contains "an empty corpus names the harness boundary (R3), not a bare zero
 
 # --- self-check surfacing: an unrecognized record type should be visible, not silently absorbed --
 weird_root="$SANDBOX/weird-transcripts"
-weird_slug="$(printf '%s' "$repo_physical" | tr '/.' '--')"
+weird_slug="$(printf '%s' "$repo_physical" | LC_ALL=C tr -c 'A-Za-z0-9' '-')"
 mkdir -p "$weird_root/$weird_slug"
 cat > "$weird_root/$weird_slug/cccccccc-cccc-cccc-cccc-cccccccccccc.jsonl" <<'EOF'
 {"type":"assistant","requestId":"r5","sessionId":"C","timestamp":"2026-09-03T09:00:00.000Z","message":{"model":"m","content":[],"usage":{"input_tokens":1}}}
@@ -201,7 +201,7 @@ check_contains "5 records of ONE unrecognized type count as 5, not 1 (distinct-n
 
 # Shape 1: a non-ISO-8601 timestamp string ("t1", the brief's own reproduction).
 bad_ts_root="$SANDBOX/bad-timestamp-nonISO"
-bad_ts_slug="$(printf '%s' "$repo_physical" | tr '/.' '--')"
+bad_ts_slug="$(printf '%s' "$repo_physical" | LC_ALL=C tr -c 'A-Za-z0-9' '-')"
 mkdir -p "$bad_ts_root/$bad_ts_slug"
 cat > "$bad_ts_root/$bad_ts_slug/dddddddd-dddd-dddd-dddd-dddddddddddd.jsonl" <<'EOF'
 {"type":"assistant","requestId":"r6","sessionId":"D","timestamp":"2026-09-04T09:00:00.000Z","message":{"model":"m","content":[],"usage":{"input_tokens":1,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":1}}}
@@ -248,7 +248,7 @@ check_contains "the missing timestamp is surfaced too" "$OUT" "missing or non-IS
 # alongside it, so a re-regressed abort would be caught both by this file's own exit code and by the
 # well-formed session going missing from the count. -------------------------------------------------
 multi_turn_root="$SANDBOX/bad-timestamp-multiturn"
-multi_turn_slug="$(printf '%s' "$repo_physical" | tr '/.' '--')"
+multi_turn_slug="$(printf '%s' "$repo_physical" | LC_ALL=C tr -c 'A-Za-z0-9' '-')"
 mkdir -p "$multi_turn_root/$multi_turn_slug"
 cat > "$multi_turn_root/$multi_turn_slug/iiiiiiii-iiii-iiii-iiii-iiiiiiiiiiii.jsonl" <<'EOF'
 {"type":"assistant","requestId":"r12","sessionId":"I","timestamp":"2026-09-04T09:00:00.000Z","message":{"model":"m","content":[],"usage":{"input_tokens":1,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":1}}}
@@ -269,7 +269,7 @@ check_contains "--json surfaces the one malformed timestamp (not more, not fewer
 # from every total, but tu_self_check's own comment says this "should be zero; a warning sign,
 # never silently dropped" — it must be visible, not invisible in both outputs. -----------------------
 no_usage_root="$SANDBOX/no-usage-object"
-no_usage_slug="$(printf '%s' "$repo_physical" | tr '/.' '--')"
+no_usage_slug="$(printf '%s' "$repo_physical" | LC_ALL=C tr -c 'A-Za-z0-9' '-')"
 mkdir -p "$no_usage_root/$no_usage_slug"
 cat > "$no_usage_root/$no_usage_slug/hhhhhhhh-hhhh-hhhh-hhhh-hhhhhhhhhhhh.jsonl" <<'EOF'
 {"type":"assistant","requestId":"r10","sessionId":"H","timestamp":"2026-09-04T09:00:00.000Z","message":{"model":"m","content":[],"usage":{"input_tokens":1,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":1}}}
