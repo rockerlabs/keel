@@ -14,7 +14,8 @@ Read [`docs/grooming.md`](../docs/grooming.md) WHOLE before anything else — th
 rule [`commands/manage-release.md`](manage-release.md) and [`commands/delta-audit.md`](delta-audit.md)
 apply to their own docs. Resolve the backlog source the way [`commands/go.md`](go.md) resolves it.
 `$ARGUMENTS`, where given, names the version the produced plan targets next; where omitted, groom
-whatever the backlog's open, undecided slate needs next.
+whatever the backlog's open, undecided slate needs next. Then, before G0 opens any record, read the
+limit gauge and the plan tier ([grooming.md](../docs/grooming.md) G8).
 
 **G0 — retro first.**
 Read the previous cycle's records before touching the plan: the releases cross-run record, the audits'

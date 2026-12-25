@@ -208,6 +208,13 @@ nothing; and G1's pains are re-verified live at every groom rather than carried,
 days old is still a pain only if the check that felt it still fails (that run re-ran the doctor and
 the blockers' tags before ranking anything).
 
+**A cut that never started is offered smaller, and a launcher that waits for a date names who offers it again (an
+adopter's twenty-eighth groom, 2026-12-22; keel's fifteenth, 2026-12-25).** Both plans said "after the weekly reset",
+and neither started: no commit in a month on the adopter, no audit leg in 45 days on keel's 0.19.0. Nobody is present
+when such a condition comes true. So the groom offers an unstarted cut at a smaller size (the bounded, ordered first
+batch above), beside "as cut" and "leave it", instead of listing it again; and a launcher (G5) whose condition lies in
+the future names the date and who offers it again. A rule of the procedure, not a compensation.
+
 **The third flavour — applies only when the previous cycle's delivery was a SPEC, not a release; a
 groom after a shipped release skips this paragraph (adopter run 3, 2026-09-19; dir #560, applied
 2026-09-20).** A design session that closes the slate's one
@@ -486,6 +493,12 @@ foreign-citation strip also still knows only `dir #N` citations, so a heading th
 adopter's own form after its own arrow (`→ pool, supersedes B.3 → 0.9.0`) is counted under the cited arrow —
 check such a heading by hand.
 
+**List the live sessions before the first census (an adopter's grooms of 2026-11-19 and 2026-12-05; keel's 0.19.0
+groom).** On each, another session wrote tickets or drafts while the groom was reading, and a look at the pull
+requests shows nothing of a session that has not opened one. So the groom first lists the sessions working on this
+project (where the harness shows no such list, it asks the operator), leaves a working session's ticket alone, and
+re-reads an entry right before it edits it. A rule of the procedure, not a compensation.
+
 **A fourth extraction rule has TWO parts, and the tool ships only one of them.** Matching the closure
 marker at a fixed position (the heading's own tag, not any `✅`/`❌` absorbed from body text) is
 mechanized the same way as the third rule above. Checking whether the project's status vocabulary is
@@ -754,8 +767,9 @@ point, so it under-read the draw by about a fifth. The ratio is a release-wide a
 window also counted the groom and sessions outside the release, and phases differ (0.15.0's audit tail
 ran near 10M a point). The estimate cell therefore carries both figures and names the release the ratio
 was measured on; [`docs/release-management.md`](release-management.md) R7 records the points the run
-moved, so the next groom converts at a fresh ratio. Reading the window is a permanent limit, not a gap:
-it lives in the harness, where no repository tool can read it. So the offer reads the gauge there once,
+moved, so the next groom converts at a fresh ratio (a plan-tier change since
+then voids it: G8). Reading the window is a permanent limit, not a gap: it lives in the harness, where
+no repository tool can read it. So the offer reads the gauge there once,
 never from memory, and each priced option says where the gauge stands now and where the option leaves
 it ("10% now, about 63–72% after"), plus the date the window, or the plan that sizes it, ends. The
 0.17.0 re-cut priced its options as a bare delta ("53–62 points"); the operator asked what a point is
@@ -809,9 +823,9 @@ release the manager owns the slate's workers and nothing else ([`docs/release-ma
 and the groom that wrote the plan has ended, so an item the plan calls "parallel, not in the slate: runs now" has
 no one to start it. An adopter's spec-ready spike, written that way, never started: no branch and no commit in the
 five days after the patch it ran beside tagged, with no plan-shape cause behind it. The row names the launcher in the
-item itself: `operator: /go <n> now`, `manager: wave N worker`, or `next groom`. An item that cannot name one is
-either moved into the slate as a worker or not called "parallel". G0's "did the batch's first item start"
-question then has a named party to ask. A rule of the procedure, not a compensation.
+item itself: `operator: /go <n> now`, `manager: wave N worker`, or `next groom`. One that waits for a date follows
+G0's rule. An item that cannot name one is either moved into the slate as a worker or not called "parallel". G0's "did
+the batch's first item start" question then has a named party to ask. A rule of the procedure, not a compensation.
 
 **An operator day-0 step carried undone across two consecutive grooms is re-asked as a three-way
 question, never listed a third time (dir #535).** A day-0 step is an operator action the plan puts
@@ -991,6 +1005,13 @@ One groom before each release, plus on demand — never a background loop, never
 without a session behind it. Every bounded-loop rule the release manager states for itself applies
 here unchanged: a numeric bound on any repeated step, a budget precondition before any heavy sweep, and
 a hit-the-bound outcome that stops and escalates in one line rather than retrying silently.
+
+**Read the budget first: the limit gauge and the plan tier, before the records and the backlog (keel's fifteenth groom,
+2026-12-25).** That groom read the gauge only after the procedure and the records, and found the weekly window at 99%.
+The tier had changed too. A tier change since a plan was priced voids its window points: price it again before offering
+it. Read the gauge by step 1 of the session-limit flow in [`docs/delegation.md`](delegation.md); take the tier from the
+operator or their recorded facts, not from the gauge's plan label, which has been wrong. G5's offer still takes its own
+reading. A rule of the procedure, not a compensation.
 
 ## G9 — portability
 
